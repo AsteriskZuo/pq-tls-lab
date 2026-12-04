@@ -1,0 +1,24 @@
+##### BoringSSL 0.20241024.0
+  rsa2048     default result=OK version=TLSv1.3 group=X25519 peer_sigalg=rsa_pss_rsae_sha256(0x0804)
+  rsa2048     pq      result=OK version=TLSv1.3 group=X25519MLKEM768 peer_sigalg=rsa_pss_rsae_sha256(0x0804) no_SSL_SIGN_ML_DSA_in_headers
+  p256        default result=OK version=TLSv1.3 group=X25519 peer_sigalg=ecdsa_secp256r1_sha256(0x0403)
+  p256        pq      result=OK version=TLSv1.3 group=X25519MLKEM768 peer_sigalg=ecdsa_secp256r1_sha256(0x0403) no_SSL_SIGN_ML_DSA_in_headers
+  p521-tls13  default result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE
+  p521-tls13  pq      result=OK version=TLSv1.3 group=X25519MLKEM768 peer_sigalg=ecdsa_secp521r1_sha512(0x0603) no_SSL_SIGN_ML_DSA_in_headers
+  p521-tls12  default result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE
+  p521-tls12  pq      result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE no_SSL_SIGN_ML_DSA_in_headers
+  mldsa44     default result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE
+  mldsa44     pq      result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE no_SSL_SIGN_ML_DSA_in_headers
+  mldsa65     default result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE
+  mldsa65     pq      result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE no_SSL_SIGN_ML_DSA_in_headers
+  mldsa87     default result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE
+  mldsa87     pq      result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE no_SSL_SIGN_ML_DSA_in_headers
+  pqkex-only  default result=FAIL verify=65(Invalid certificate verification context) err=error:10000410:SSL routines:OPENSSL_internal:SSLV3_ALERT_HANDSHAKE_FAILURE
+  pqkex-only  pq      result=OK version=TLSv1.3 group=X25519MLKEM768 peer_sigalg=rsa_pss_rsae_sha256(0x0804) no_SSL_SIGN_ML_DSA_in_headers
+  -- X.509 only (parse + chain verify, no TLS)
+  rsa2048     parse_leaf=OK pubkey=OK chain_verify=OK(0:ok)
+  p256        parse_leaf=OK pubkey=OK chain_verify=OK(0:ok)
+  p521        parse_leaf=OK pubkey=OK chain_verify=OK(0:ok)
+  mldsa44     parse_leaf=OK pubkey=FAIL(error:0b00007d:X.509 certificate routines:OPENSSL_internal:PUBLIC_KEY_DECODE_ERROR) chain_verify=FAIL(6:unable to decode issuer public key)
+  mldsa65     parse_leaf=OK pubkey=FAIL(error:0b00007d:X.509 certificate routines:OPENSSL_internal:PUBLIC_KEY_DECODE_ERROR) chain_verify=FAIL(6:unable to decode issuer public key)
+  mldsa87     parse_leaf=OK pubkey=FAIL(error:0b00007d:X.509 certificate routines:OPENSSL_internal:PUBLIC_KEY_DECODE_ERROR) chain_verify=FAIL(6:unable to decode issuer public key)

@@ -1,0 +1,19 @@
+# generated test material (regenerate with server/gen-certs.sh)
+server/certs/
+server/logs/
+server/.pids
+ios/Tests/PQProbeTests/certs/
+
+# BoringSSL sources, builds and probe binaries (rebuild with boringssl/build.sh)
+boringssl/src-*/
+boringssl/build-*/
+boringssl/probe-*
+boringssl/*.tar.gz
+boringssl/*.log
+
+# build outputs
+ios/.build/
+ios/.swiftpm/
+ios/last-run.log
+android/build/
+.DS_Store
