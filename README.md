@@ -2,7 +2,7 @@
 
 临时实验项目：实测 iOS、Android 系统 TLS 和 BoringSSL 对后量子密钥交换（X25519MLKEM768）与 ML-DSA 证书的支持程度。
 
-> 测试日期 2026-12-04。iOS 和 Android 都是**模拟器**结果；真机结果可能有差异。
+> 测试日期 2026-12-04（iOS 27.2 为 2026-12-05）。iOS 和 Android 都是**模拟器**结果；真机结果可能有差异。
 
 ## 测试方法
 
@@ -94,7 +94,7 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 server/gen-certs.sh                  # 生成证书（server/certs/）
 boringssl/fetch.sh <tag>             # 下载 BoringSSL 源码（分段并行下载，适合慢速网络）
 boringssl/build.sh <tag ...>         # 编译 BoringSSL 和探测程序
-# Android 需要已启动的模拟器；iOS 需要 Xcode 和 iPhone 17 Pro 模拟器
+# Android 需要已启动的模拟器；iOS 26 用 Xcode 26 + iPhone 17 Pro 模拟器，iOS 27 用 Xcode 27（见上文）
 ANDROID_SERIALS="emulator-5554 emulator-5560" ./run-all.sh   # 跑全部客户端，结果写入 results/
 ```
 
