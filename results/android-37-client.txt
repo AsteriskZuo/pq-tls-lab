@@ -1,0 +1,10 @@
+platform Android 17 (API 37)
+provider AndroidOpenSSL Android's OpenSSL-backed security provider
+rsa2048     ca_parse=OK(RSA) request=OK(200) cipher=TLS_AES_128_GCM_SHA256
+p256        ca_parse=OK(EC) request=OK(200) cipher=TLS_AES_128_GCM_SHA256
+p521-tls13  ca_parse=OK(EC) request=FAIL(SSLHandshakeException: SSLV3_ALERT_HANDSHAKE_FAILURE,HANDSHAKE_FAILURE_ON_CLIENT_HELLO)
+p521-tls12  ca_parse=OK(EC) request=FAIL(SSLHandshakeException: SSLV3_ALERT_HANDSHAKE_FAILURE,HANDSHAKE_FAILURE_ON_CLIENT_HELLO)
+mldsa44     ca_parse=OK(2.16.840.1.101.3.4.3.17) request=FAIL(SSLHandshakeException: SSLV3_ALERT_HANDSHAKE_FAILURE,HANDSHAKE_FAILURE_ON_CLIENT_HELLO)
+mldsa65     ca_parse=OK(ML-DSA) request=FAIL(SSLHandshakeException: SSLV3_ALERT_HANDSHAKE_FAILURE,HANDSHAKE_FAILURE_ON_CLIENT_HELLO)
+mldsa87     ca_parse=OK(ML-DSA) request=FAIL(SSLHandshakeException: SSLV3_ALERT_HANDSHAKE_FAILURE,HANDSHAKE_FAILURE_ON_CLIENT_HELLO)
+pqkex-only  ca_parse=OK(RSA) request=FAIL(SSLHandshakeException: SSLV3_ALERT_HANDSHAKE_FAILURE,HANDSHAKE_FAILURE_ON_CLIENT_HELLO)

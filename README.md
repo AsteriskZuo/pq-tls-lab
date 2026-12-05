@@ -36,21 +36,21 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 
 ### 总表
 
-| 场景 | iOS 26.1 / 26.3 | Android 15 / 16 | BoringSSL 0.20241024.0 / 0.20250311.0 | BoringSSL 0.20261105.0 |
+| 场景 | iOS 26.1 / 26.3 | Android 15 / 16 / 17 | BoringSSL 0.20241024.0 / 0.20250311.0 | BoringSSL 0.20261105.0 |
 |---|---|---|---|---|
-| RSA-2048 | ✅ | ✅ | ✅ | ✅ |
-| ECDSA P-256 | ✅ | ✅ | ✅ | ✅ |
-| ECDSA P-521，TLS 1.3 | ❌ | ❌ | default ❌，pq ✅ | default ❌，pq ✅ |
-| ECDSA P-521，TLS 1.2 | ✅ | ❌ | ❌（两种模式都失败） | ❌（两种模式都失败） |
-| ML-DSA-44 / 65 / 87 | ❌ | ❌ | ❌（两种模式都失败） | default ❌，**pq ✅** |
-| 只接受 X25519MLKEM768 | ✅ | ❌ | default ❌，pq ✅ | **default ✅**，pq ✅ |
+| RSA-2048 | 支持 | 支持 | 支持 | 支持 |
+| ECDSA P-256 | 支持 | 支持 | 支持 | 支持 |
+| ECDSA P-521，TLS 1.3 | 不支持 | 不支持 | default 失败，pq 成功 | default 失败，pq 成功 |
+| ECDSA P-521，TLS 1.2 | 支持 | 不支持 | 两种模式都失败 | 两种模式都失败 |
+| ML-DSA-44 / 65 / 87 | 不支持 | 不支持 | 两种模式都失败 | default 失败，**pq 成功** |
+| 只接受 X25519MLKEM768 | 支持 | 不支持 | default 失败，pq 成功 | **default 成功**，pq 成功 |
 
 ### 客户端实际声明的内容（服务端日志）
 
 | 客户端 | 密钥交换组 | 签名算法中有 ML-DSA 吗 | 签名算法中有 `ecdsa_secp521r1_sha512` 吗 |
 |---|---|---|---|
 | iOS 26.1 / 26.3 | GREASE, **X25519MLKEM768**, X25519, P-256, P-384, P-521 | 没有 | 没有 |
-| Android 15 / 16 | X25519, P-256, P-384 | 没有 | 没有 |
+| Android 15 / 16 / 17 | X25519, P-256, P-384 | 没有 | 没有 |
 | BoringSSL 0.20241024.0 / 0.20250311.0，default | X25519, P-256, P-384 | 没有 | 没有 |
 | BoringSSL 0.20241024.0 / 0.20250311.0，pq | **X25519MLKEM768**, X25519, P-256, P-384 | 没有（头文件里没有常量） | 有 |
 | BoringSSL 0.20261105.0，default | **X25519MLKEM768**, X25519, P-256, P-384 | 没有 | 没有 |
@@ -60,8 +60,8 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 
 | 版本 | 解析 ML-DSA 证书 | 取出 ML-DSA 公钥 | ML-DSA 证书链校验 |
 |---|---|---|---|
-| 0.20241024.0 / 0.20250311.0 | ✅ | ❌ `PUBLIC_KEY_DECODE_ERROR` | ❌ `unable to decode issuer public key` |
-| 0.20261105.0 | ✅ | ✅ | ✅ |
+| 0.20241024.0 / 0.20250311.0 | 成功 | 失败 `PUBLIC_KEY_DECODE_ERROR` | 失败 `unable to decode issuer public key` |
+| 0.20261105.0 | 成功 | 成功 | 成功 |
 
 ## 解读
 
@@ -70,9 +70,9 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 - ML-DSA 证书：`SecCertificate` 能解析 ML-DSA 证书，但 ClientHello 里不声明 ML-DSA 签名算法，服务器无法使用 ML-DSA 证书，握手直接失败（`-1200`），连 `SecTrust` 代理都没有被调用。App 层无法补救。
 - P-521：TLS 1.3 不行（没有声明 `ecdsa_secp521r1_sha512`），TLS 1.2 可以（TLS 1.2 的 ECDSA 签名算法不绑定曲线，且客户端声明了 P-521 曲线）。
 
-**Android（15、16 结果相同）**
+**Android（15、16、17 的 TLS 结果相同）**
 - 后量子密钥交换：不支持，只声明经典组，服务器只接受 X25519MLKEM768 时握手失败。
-- ML-DSA 证书：`CertificateFactory` 能解析，但 TLS 不声明 ML-DSA，握手失败。
+- ML-DSA 证书：`CertificateFactory` 能解析，但 TLS 不声明 ML-DSA，握手失败。Android 17 能把 ML-DSA-65/87 的公钥识别为 `ML-DSA`（15、16 只显示 OID，ML-DSA-44 在 17 上也只显示 OID），这对应 Android 17 Keystore 新增的 ML-DSA-65/87 支持，但没有延伸到 TLS。
 - P-521：TLS 1.2 和 1.3 都不行（密钥交换组里没有 P-521，签名算法里也没有对应项）。
 - 系统 TLS 的默认声明与 BoringSSL 0.2024/2025 版的默认值完全一致，符合 Conscrypt 基于 BoringSSL 的事实。
 
@@ -102,6 +102,7 @@ ANDROID_SERIALS="emulator-5554 emulator-5560" ./run-all.sh   # 跑全部客户�
 ## 局限
 
 - iOS、Android 都是模拟器结果。系统 TLS 实现和真机相同，但没有在真机上验证。
-- Android 只测了 15、16，没有 Android 17（本机没有 API 37 镜像）。
+- Android 17 用的是 Google APIs 镜像（API 37，安全补丁 2026-08-05，Conscrypt 模块 versionCode 370546200）。
+- iOS 只测了 26.1、26.3。iOS 27 模拟器需要 Xcode 27，而 Xcode 27 要求 macOS Tahoe 26，本机是 macOS 15.7.7，暂时测不了。
 - curl 和 libwebsockets 没有单独测试。它们底层就是 BoringSSL，能力上限由 BoringSSL 决定，但需要通过 `CURLOPT_SSL_EC_CURVES`、`CURLOPT_SSL_SIGNATURE_ALGORITHMS` 等选项传入配置。
 - 测试服务器是 OpenSSL 4.1，ML-DSA 的 TLS 码点（`0x0904–0x0906`）来自仍是草案的 `draft-ietf-tls-mldsa`，以后可能变化。
