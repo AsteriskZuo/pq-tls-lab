@@ -1,0 +1,11 @@
+destination: platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2
+platform Version 27.2 (Build 24B8117)
+rsa2048     ca_parse=OK trust_eval=OK request=OK(200) tls=version=0x0304 cipher=0x1302
+p256        ca_parse=OK trust_eval=OK request=OK(200) tls=version=0x0304 cipher=0x1302
+p521-tls13  ca_parse=OK trust_eval=not-called request=FAIL(NSURLErrorDomain -1200 A TLS error caused the secure connection to fail.) tls=version=? cipher=?
+p521-tls12  ca_parse=OK trust_eval=OK request=OK(200) tls=version=0x0303 cipher=0xc02c
+mldsa44     ca_parse=OK trust_eval=not-called request=FAIL(NSURLErrorDomain -1200 A TLS error caused the secure connection to fail.) tls=version=? cipher=?
+mldsa65     ca_parse=OK trust_eval=not-called request=FAIL(NSURLErrorDomain -1200 A TLS error caused the secure connection to fail.) tls=version=? cipher=?
+mldsa87     ca_parse=OK trust_eval=not-called request=FAIL(NSURLErrorDomain -1200 A TLS error caused the secure connection to fail.) tls=version=? cipher=?
+pqkex-only  ca_parse=OK trust_eval=OK request=OK(200) tls=version=0x0304 cipher=0x1302
+(full log: ios/last-run.log)

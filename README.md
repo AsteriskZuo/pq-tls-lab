@@ -8,6 +8,7 @@
 
 - **服务端**：OpenSSL 4.1 `s_server -trace`，每个场景一个端口。日志会解码客户端的 ClientHello，所以能直接看到客户端声明了哪些密钥交换组（`supported_groups`）和签名算法（`signature_algorithms`）。
 - **证书**：每种算法各一套自签名 CA + 服务器证书，CA 和服务器证书算法相同（ML-DSA 场景是纯 ML-DSA 证书链）。
+- iOS 27 需要 Xcode 27：`DEVELOPER_DIR=/Applications/Xcode27.2.app/Contents/Developer ios/run.sh "iPhone 18 Pro" 27.2`
 - **客户端**都把对应的自签名 CA 设为唯一信任根，排除"根证书不受信任"的干扰，只测算法本身：
   - iOS：URLSession + `SecTrust` 代理（与 SDK 的 `EMHTTPRequestManager` 同一套系统 API）
   - Android：`HttpsURLConnection` + 自定义 `TrustManager`，通过 `app_process` 运行（与 SDK 的 HTTP 同一套系统 API）
@@ -36,7 +37,7 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 
 ### 总表
 
-| 场景 | iOS 26.1 / 26.3 | Android 15 / 16 / 17 | BoringSSL 0.20241024.0 / 0.20250311.0 | BoringSSL 0.20261105.0 |
+| 场景 | iOS 26.1 / 26.3 / 27.2 | Android 15 / 16 / 17 | BoringSSL 0.20241024.0 / 0.20250311.0 | BoringSSL 0.20261105.0 |
 |---|---|---|---|---|
 | RSA-2048 | 支持 | 支持 | 支持 | 支持 |
 | ECDSA P-256 | 支持 | 支持 | 支持 | 支持 |
@@ -49,7 +50,7 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 
 | 客户端 | 密钥交换组 | 签名算法中有 ML-DSA 吗 | 签名算法中有 `ecdsa_secp521r1_sha512` 吗 |
 |---|---|---|---|
-| iOS 26.1 / 26.3 | GREASE, **X25519MLKEM768**, X25519, P-256, P-384, P-521 | 没有 | 没有 |
+| iOS 26.1 / 26.3 / 27.2 | GREASE, **X25519MLKEM768**, X25519, P-256, P-384, P-521 | 没有 | 没有 |
 | Android 15 / 16 / 17 | X25519, P-256, P-384 | 没有 | 没有 |
 | BoringSSL 0.20241024.0 / 0.20250311.0，default | X25519, P-256, P-384 | 没有 | 没有 |
 | BoringSSL 0.20241024.0 / 0.20250311.0，pq | **X25519MLKEM768**, X25519, P-256, P-384 | 没有（头文件里没有常量） | 有 |
@@ -65,7 +66,7 @@ SDK 里的 BoringSSL 头文件（`emclient-linux/3rd_party/boringssl/include`）
 
 ## 解读
 
-**iOS（26.1、26.3 结果相同）**
+**iOS（26.1、26.3、27.2 结果相同）**
 - 后量子密钥交换：默认就提供 X25519MLKEM768，服务器只接受它时也能连上。
 - ML-DSA 证书：`SecCertificate` 能解析 ML-DSA 证书，但 ClientHello 里不声明 ML-DSA 签名算法，服务器无法使用 ML-DSA 证书，握手直接失败（`-1200`），连 `SecTrust` 代理都没有被调用。App 层无法补救。
 - P-521：TLS 1.3 不行（没有声明 `ecdsa_secp521r1_sha512`），TLS 1.2 可以（TLS 1.2 的 ECDSA 签名算法不绑定曲线，且客户端声明了 P-521 曲线）。
@@ -103,6 +104,6 @@ ANDROID_SERIALS="emulator-5554 emulator-5560" ./run-all.sh   # 跑全部客户�
 
 - iOS、Android 都是模拟器结果。系统 TLS 实现和真机相同，但没有在真机上验证。
 - Android 17 用的是 Google APIs 镜像（API 37，安全补丁 2026-08-05，Conscrypt 模块 versionCode 370546200）。
-- iOS 只测了 26.1、26.3。iOS 27 模拟器需要 Xcode 27，而 Xcode 27 要求 macOS Tahoe 26，本机是 macOS 15.7.7，暂时测不了。
+- iOS 27.2 用 Xcode 27.2（27B52）在 macOS Tahoe 26.7.3 上测试，模拟器 iPhone 18 Pro，运行时 build 24B8117。ML-DSA 场景下 iOS 27.2 会重试一次，两次的 ClientHello 都不声明 ML-DSA。
 - curl 和 libwebsockets 没有单独测试。它们底层就是 BoringSSL，能力上限由 BoringSSL 决定，但需要通过 `CURLOPT_SSL_EC_CURVES`、`CURLOPT_SSL_SIGNATURE_ALGORITHMS` 等选项传入配置。
 - 测试服务器是 OpenSSL 4.1，ML-DSA 的 TLS 码点（`0x0904–0x0906`）来自仍是草案的 `draft-ietf-tls-mldsa`，以后可能变化。
