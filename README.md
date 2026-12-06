@@ -107,3 +107,7 @@ ANDROID_SERIALS="emulator-5554 emulator-5560" ./run-all.sh   # 跑全部客户�
 - iOS 27.2 用 Xcode 27.2（27B52）在 macOS Tahoe 26.7.3 上测试，模拟器 iPhone 18 Pro，运行时 build 24B8117。ML-DSA 场景下 iOS 27.2 会重试一次，两次的 ClientHello 都不声明 ML-DSA。
 - curl 和 libwebsockets 没有单独测试。它们底层就是 BoringSSL，能力上限由 BoringSSL 决定，但需要通过 `CURLOPT_SSL_EC_CURVES`、`CURLOPT_SSL_SIGNATURE_ALGORITHMS` 等选项传入配置。
 - 测试服务器是 OpenSSL 4.1，ML-DSA 的 TLS 码点（`0x0904–0x0906`）来自仍是草案的 `draft-ietf-tls-mldsa`，以后可能变化。
+
+## 附：主机名校验实验
+
+见 [`hostcheck/README.md`](hostcheck/README.md)：`ConnectionTCPBase`（旧 msync 连接代码，5.2.1 中不是线上路径）不检查主机名；WebSocket 检查主机名；msync 实际使用的 Agora TCP 通道未测。

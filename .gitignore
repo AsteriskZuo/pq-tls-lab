@@ -17,3 +17,12 @@ ios/.swiftpm/
 ios/last-run.log
 android/build/
 .DS_Store
+# hostcheck build outputs and captured chains (rebuild with hostcheck/README.md steps)
+hostcheck/core/msync_tls
+hostcheck/core/out/
+hostcheck/ios/.build/
+hostcheck/ios/.swiftpm/
+hostcheck/ios/last-run.log
+hostcheck/ios/Tests/HostCheckTests/chains/
+hostcheck/android/build/
+hostcheck/websocket/build/

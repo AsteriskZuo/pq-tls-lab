@@ -1,0 +1,23 @@
+platform Android 17 (API 37)
+trust manager com.android.org.conscrypt.TrustManagerImpl
+sdk  chain=github domain=tcp:39.107.10.65 -> true
+sdk  chain=github domain=msync-im1.easemob.com -> true
+sdk  chain=github domain=github.com -> true
+hostname-verifier chain=github host=msync-im1.easemob.com -> false
+hostname-verifier chain=github host=github.com -> true
+hostname-verifier chain=github host=baidu.com -> false
+sdk  chain=baidu domain=tcp:39.107.10.65 -> true
+sdk  chain=baidu domain=msync-im1.easemob.com -> true
+sdk  chain=baidu domain=github.com -> true
+hostname-verifier chain=baidu host=msync-im1.easemob.com -> false
+hostname-verifier chain=baidu host=github.com -> false
+hostname-verifier chain=baidu host=baidu.com -> true
+    (CertificateException: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.)
+sdk  chain=selfsigned domain=tcp:39.107.10.65 -> false
+    (CertificateException: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.)
+sdk  chain=selfsigned domain=msync-im1.easemob.com -> false
+    (CertificateException: java.security.cert.CertPathValidatorException: Trust anchor for certification path not found.)
+sdk  chain=selfsigned domain=github.com -> false
+hostname-verifier chain=selfsigned host=msync-im1.easemob.com -> false
+hostname-verifier chain=selfsigned host=github.com -> false
+hostname-verifier chain=selfsigned host=baidu.com -> false

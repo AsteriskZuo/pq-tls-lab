@@ -1,0 +1,19 @@
+BoringSSL 0.20241024.0 (SDK header version), 2026-12-06 16:39:36
+== github (20.247.166.64:443) platform callback returns: accept
+platform callback received 3 certs (DER, iOS format) / 3 certs (PEM, Android format) -> returning true
+handshake=success version=TLSv1.3
+== github (20.247.166.64:443) platform callback returns: reject
+platform callback received 3 certs (DER, iOS format) / 3 certs (PEM, Android format) -> returning false
+handshake=fail error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED
+== baidu (110.242.69.21:443) platform callback returns: accept
+platform callback received 3 certs (DER, iOS format) / 3 certs (PEM, Android format) -> returning true
+handshake=success version=TLSv1.2
+== baidu (110.242.69.21:443) platform callback returns: reject
+platform callback received 3 certs (DER, iOS format) / 3 certs (PEM, Android format) -> returning false
+handshake=fail error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED
+== selfsigned (127.0.0.1:8443) platform callback returns: accept
+platform callback received 1 certs (DER, iOS format) / 1 certs (PEM, Android format) -> returning true
+handshake=success version=TLSv1.3
+== selfsigned (127.0.0.1:8443) platform callback returns: reject
+platform callback received 1 certs (DER, iOS format) / 1 certs (PEM, Android format) -> returning false
+handshake=fail error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED

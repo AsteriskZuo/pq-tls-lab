@@ -1,0 +1,14 @@
+platform iOS simulator iPhone 17 Pro (D9F4A2D7-D474-48FD-A631-28BED5BFE4DD) (Booted) 
+# 1 real server, correct host
+connect=101.201.155.167:443 host=im-api-v2.easemob.com -> tls=ok http_status=200 (then: HS: ws upgrade response not 101)
+# 2 other server's valid cert (github), expected host is im-api-v2.easemob.com
+[2026/12/06 16:53:13:3456] E: SSL error: Hostname mismatch (preverify_ok=0;err=62;depth=0)
+connect=20.6.7.17:443 host=im-api-v2.easemob.com -> tls=fail server's cert didn't look good, tls=hostname X509_V_ERR = 62: error:0000003e:invalid library (0):OPENSSL_internal:reason(62)
+# 3 same, expected host is an IP (DNS config with ip)
+[2026/12/06 16:53:16:3132] E: SSL error: IP address mismatch (preverify_ok=0;err=64;depth=0)
+connect=20.6.7.17:443 host=39.107.10.65 -> tls=fail server's cert didn't look good,  X509_V_ERR = 64: error:00000040:invalid library (0):OPENSSL_internal:reason(64)
+# 4 control: github with its own name
+connect=20.6.7.17:443 host=github.com -> tls=ok http_status=502 (then: HS: ws upgrade response not 101)
+# 5 self-signed lab cert
+[2026/12/06 16:53:21:6456] E: SSL error: unable to get local issuer certificate (preverify_ok=0;err=20;depth=0)
+connect=127.0.0.1:8443 host=localhost -> tls=fail server's cert didn't look good,  X509_V_ERR = 20: error:00000014:invalid library (0):OPENSSL_internal:X509 V3 routines
